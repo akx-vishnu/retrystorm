@@ -20,8 +20,10 @@
 
 **Bug:** a UI test failed only in the full run. Clearing `location.hash` in one test's cleanup fired `hashchange` later, inside the next test, and reset its state. Cleanup now uses `history.replaceState`.
 
-**Lesson:** browser events fired during test cleanup can arrive in the next test.
+**Second bug:** the chart marked the circuit breaker as open for policies without one, because the breaker object records outcomes for every run. It showed up only when the slide captures were reviewed by eye. Fixed with a test.
 
-**Tests:** 28.
+**Lesson:** look at the pictures, not only the assertions. Also, browser events fired during test cleanup can arrive in the next test.
+
+**Tests:** 29.
 
 **Screenshots:** docs\overview.png, marketing\slide-*.png

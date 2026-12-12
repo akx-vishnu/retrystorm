@@ -98,7 +98,7 @@ export function simulate(scenario: Scenario, policy: Policy, seed = 7): Result {
 
   const closeSecond = (): void => {
     current.queue = queue.length - head;
-    current.breakerOpen = breaker.isOpen;
+    current.breakerOpen = policy.circuitBreaker && breaker.isOpen;
     buckets.push(current);
     current = emptyBucket();
   };

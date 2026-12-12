@@ -105,6 +105,11 @@ describe('simulate', () => {
     const { buckets } = simulate(DEFAULT_SCENARIO, RESILIENT);
     expect(Math.max(...buckets.map((b) => b.queue))).toBeLessThanOrEqual(RESILIENT.maxQueue);
   });
+  it('only reports an open breaker when the policy has one', () => {
+    const opened = (p: typeof NAIVE) => simulate(DEFAULT_SCENARIO, p).buckets.some((b) => b.breakerOpen);
+    expect(opened(NAIVE)).toBe(false);
+    expect(opened({ ...NAIVE, circuitBreaker: true })).toBe(true);
+  });
   it('holds retries to the budget', () => {
     const { totals } = simulate(DEFAULT_SCENARIO, { ...NAIVE, retryBudgetPct: 10 });
     expect(totals.attempts - totals.requests).toBeLessThanOrEqual(totals.requests * 0.1 + 10);
