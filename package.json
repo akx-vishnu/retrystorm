@@ -17,7 +17,7 @@
     "distributed-systems",
     "simulation"
   ],
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

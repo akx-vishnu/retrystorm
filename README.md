@@ -54,8 +54,8 @@ npm run dev
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
-## License
+## Author
 
-MIT. Built by [Akshaj V Nair](https://akshajvnair.vercel.app).
+Built by [Akshaj V Nair](https://akshajvnair.vercel.app).
 
 [![GitHub: akx-vishnu](https://img.shields.io/badge/GitHub-akx--vishnu-181717?logo=github)](https://github.com/akx-vishnu)
